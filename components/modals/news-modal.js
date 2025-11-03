@@ -6,7 +6,7 @@ class CryptoNews {
     }
 
     init() {
-        // Add event listeners after DOM is ready
+        
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', () => {
                 this.initializeNewsModal();
@@ -59,13 +59,13 @@ class CryptoNews {
 
     async loadNews() {
         try {
-            // Using CoinDesk RSS feed
+            
             const response = await fetch('https://api.rss2json.com/v1/api.json?rss_url=https://www.coindesk.com/arc/outboundfeeds/rss/');
             const data = await response.json();
             
             this.displayNews(data.items);
         } catch (error) {
-            console.log('Error loading news:', error);
+            console.error('Error loading news:', error);
             if (this.newsContent) {
                 this.newsContent.innerHTML = '<div class="loading-news">Failed to load news. Please try again later.</div>';
             }
@@ -89,5 +89,5 @@ class CryptoNews {
     }
 }
 
-// Initialize news modal
+
 new CryptoNews();

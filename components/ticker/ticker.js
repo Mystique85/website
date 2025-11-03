@@ -3,7 +3,7 @@ class CryptoTicker {
         this.tickerContent = document.getElementById('tickerContent');
         this.tickerContentDuplicate = document.getElementById('tickerContentDuplicate');
         
-        // Top 15 kryptowalut z ich ID CoinGecko
+        
         this.cryptos = [
             { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin' },
             { id: 'ethereum', symbol: 'ETH', name: 'Ethereum' },
@@ -26,16 +26,16 @@ class CryptoTicker {
     }
 
     async init() {
-        // Najpierw ładujemy ikony
+        
         await this.preloadIcons();
-        // Potem ceny
+        
         await this.loadPrices();
-        // Aktualizuj co 2 minuty
+        
         setInterval(() => this.loadPrices(), 120000);
     }
 
     async preloadIcons() {
-        // Preload icons for better performance
+        
         this.cryptos.forEach(crypto => {
             const img = new Image();
             img.src = this.getIconUrl(crypto.id);
@@ -43,7 +43,7 @@ class CryptoTicker {
     }
 
     getIconUrl(cryptoId) {
-        // Mapowanie ID do ścieżek ikon
+        
         const iconMap = {
             'bitcoin': 'https://assets.coingecko.com/coins/images/1/small/bitcoin.png',
             'ethereum': 'https://assets.coingecko.com/coins/images/279/small/ethereum.png',
@@ -80,7 +80,7 @@ class CryptoTicker {
             this.updateTicker(data);
             
         } catch (error) {
-            console.log('Error loading crypto prices:', error);
+            console.error('Error loading crypto prices:', error);
             this.showFallbackTicker();
         }
     }
@@ -171,7 +171,7 @@ class CryptoTicker {
     }
 }
 
-// Initialize after DOM is ready
+
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => {

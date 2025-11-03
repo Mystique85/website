@@ -6,14 +6,14 @@ class ComponentLoader {
 
     async initialize() {
         try {
-            // Add ripple animation styles FIRST
+            
             this.addRippleStyles();
             
-            // ADD RIPPLE LISTENER IMMEDIATELY - TO DZIAŁAŁO!
-            document.addEventListener('click', this.createRippleEffect.bind(this));
-            console.log('Ripple effect ENABLED');
             
-            // Load page structure
+            document.addEventListener('click', this.createRippleEffect.bind(this));
+            
+            
+            
             await this.loadPageStructure();
             
         } catch (error) {
@@ -23,7 +23,7 @@ class ComponentLoader {
     }
 
     addRippleStyles() {
-        // Add ripple animation styles only once
+        
         if (!document.querySelector('style[data-ripple]')) {
             const rippleStyle = document.createElement('style');
             rippleStyle.setAttribute('data-ripple', 'true');
@@ -40,14 +40,14 @@ class ComponentLoader {
                 }
             `;
             document.head.appendChild(rippleStyle);
-            console.log('Ripple styles added');
+            
         }
     }
 
     async loadPageStructure() {
-        // SEKCJA PROJECTS JAKO PIERWSZA
+        
         const sections = [
-            'sections/projects/projects',  // NOW PIERWSZE
+            'sections/projects/projects',  
             'components/header/header',
             'components/ticker/ticker',
             'components/sidebar/sidebar',
@@ -58,40 +58,40 @@ class ComponentLoader {
 
         for (const section of sections) {
             await this.loadSection(section);
-            console.log(`✅ Loaded: ${section}`);
+            
         }
         
-        // Hide loading placeholder
+        
         const placeholder = document.querySelector('.loading-placeholder');
         if (placeholder) {
             placeholder.style.display = 'none';
         }
 
-        console.log('🎯 ALL SECTIONS LOADED - Karuzela może startować');
+    
         
         this.initializeComponents();
     }
 
     async loadSection(sectionPath) {
         try {
-            // Load HTML
+            
             const htmlResponse = await fetch(`${sectionPath}.html`);
             if (!htmlResponse.ok) throw new Error(`HTML not found: ${sectionPath}`);
             
             const html = await htmlResponse.text();
             document.getElementById('mainContent').innerHTML += html;
 
-            // NIE ładujemy CSS - wszystkie style są w core.css (Tailwind)
-            console.log(`✅ Skipped CSS for: ${sectionPath}`);
+            
+            
 
-            // Load JS (if exists)
+            
             await this.loadJS(`${sectionPath}.js`);
 
             this.loadedComponents.add(sectionPath);
             
         } catch (error) {
             console.warn(`Could not load ${sectionPath}:`, error);
-            // Continue loading other sections even if one fails
+            
         }
     }
 
@@ -103,14 +103,14 @@ class ComponentLoader {
             script.onload = resolve;
             script.onerror = () => {
                 console.warn(`JS not found: ${jsPath}`);
-                resolve(); // Don't break loading if JS is missing
+                resolve(); 
             };
             document.body.appendChild(script);
         });
     }
 
     initializeComponents() {
-        // Smooth scrolling - tylko to tutaj
+        
         document.addEventListener('click', (e) => {
             if (e.target.matches('a[href^="#"]')) {
                 e.preventDefault();
@@ -121,7 +121,7 @@ class ComponentLoader {
             }
         });
         
-        console.log('Other components initialized');
+    
     }
 
     createRippleEffect(e) {
@@ -161,6 +161,6 @@ class ComponentLoader {
     }
 }
 
-// Initialize loader
+
 const loader = new ComponentLoader();
 loader.initialize();

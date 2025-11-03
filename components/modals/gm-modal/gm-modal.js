@@ -1,4 +1,4 @@
-// components/modals/gm-modal/gm-modal.js
+
 class GMPopover {
     constructor() {
         this.popover = null;
@@ -16,11 +16,11 @@ class GMPopover {
     }
 
     createPopover() {
-        // Popover will be injected by loader
+        
     }
 
     setupEventListeners() {
-        // Click on GM button
+        
         document.addEventListener('click', (e) => {
             const gmBtn = e.target.closest('.nav-gm-btn');
             if (gmBtn) {
@@ -29,27 +29,27 @@ class GMPopover {
                 this.toggle(gmBtn);
             }
             
-            // Close button
+            
             if (e.target.closest('.close-popover-btn')) {
                 this.close();
             }
         });
 
-        // Close when clicking outside
+        
         document.addEventListener('click', (e) => {
             if (this.isOpen && !e.target.closest('.gm-popover-container') && !e.target.closest('.nav-gm-btn')) {
                 this.close();
             }
         });
 
-        // Escape key
+        
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && this.isOpen) {
                 this.close();
             }
         });
 
-        // Text hover effects
+        
         document.addEventListener('mouseover', (e) => {
             if (e.target.classList.contains('gradient-text-hover')) {
                 this.animateText(e.target);
@@ -58,7 +58,7 @@ class GMPopover {
     }
 
     setupParticles() {
-        // Additional dynamic particles
+        
         this.createDynamicParticles();
     }
 
@@ -85,7 +85,7 @@ class GMPopover {
         
         container.appendChild(particle);
 
-        // Animate particle
+        
         const animation = particle.animate([
             { 
                 opacity: 0,
@@ -106,7 +106,7 @@ class GMPopover {
 
         animation.onfinish = () => {
             particle.remove();
-            // Create new particle after delay
+            
             setTimeout(() => this.createParticle(container), 1000 + Math.random() * 2000);
         };
 
@@ -135,89 +135,75 @@ class GMPopover {
         const popover = document.querySelector('.gm-popover-container');
         if (!popover) return;
         
-        // Position popover under the button
+        
         this.positionPopover(button, popover);
         
-        // Show popover with animation
+        
         popover.classList.remove('hidden');
         popover.style.opacity = '0';
         popover.style.transform = 'translateY(-10px) scale(0.95)';
         
-        // Animate in
+        
         requestAnimationFrame(() => {
             popover.style.transition = 'all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)';
             popover.style.opacity = '1';
             popover.style.transform = 'translateY(0) scale(1)';
         });
         
-        console.log('🎯 GM Popover opened with animations');
+    
     }
 
     positionPopover(button, popover) {
         const rect = button.getBoundingClientRect();
         const popoverRect = popover.getBoundingClientRect();
         
-        console.log('📍 Button position:', {
-            left: rect.left,
-            right: rect.right,
-            width: rect.width,
-            center: rect.left + (rect.width / 2)
-        });
         
-        // Position below button, centered
+        
+        
         let top = rect.bottom + 10;
         
-        // Calculate center position - ULEPSZONE
+        
         let left = rect.left + (rect.width / 2) - (popoverRect.width / 2);
         left = left - 142;
-        console.log('🎯 Calculated popover position:', {
-            calculatedLeft: left,
-            popoverWidth: popoverRect.width,
-            windowWidth: window.innerWidth
-        });
         
-        // Adjust if too close to right edge
+        
+        
         const rightEdge = window.innerWidth - popoverRect.width - 20;
         if (left > rightEdge) {
             left = rightEdge;
-            console.log('🔄 Adjusted for right edge:', left);
+            
         }
         
-        // Adjust if too close to left edge
+        
         if (left < 20) {
             left = 20;
-            console.log('🔄 Adjusted for left edge:', left);
+            
         }
         
-        // Apply positioning
+        
         popover.style.top = `${top}px`;
         popover.style.left = `${left}px`;
         
-        console.log('✅ Final popover position:', {
-            top: top,
-            left: left,
-            isCentered: Math.abs((rect.left + rect.width/2) - (left + popoverRect.width/2)) < 10
-        });
+        
     }
 
     close() {
         this.isOpen = false;
         const popover = document.querySelector('.gm-popover-container');
         if (popover) {
-            // Animate out
+            
             popover.style.opacity = '0';
             popover.style.transform = 'translateY(-10px) scale(0.95)';
             
             setTimeout(() => {
                 popover.classList.add('hidden');
-                // Reset styles for next open
+                
                 popover.style.opacity = '';
                 popover.style.transform = '';
             }, 300);
         }
     }
 
-    // Cleanup particles
     destroy() {
         this.particles.forEach(particle => {
             if (particle.parentNode) {
@@ -228,7 +214,6 @@ class GMPopover {
     }
 }
 
-// Initialize when DOM is ready
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
         window.gmPopover = new GMPopover();
